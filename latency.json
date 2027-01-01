@@ -1,29 +1,28 @@
 {
-  "mode": "local",
-  "platform": "Windows-11-10.0.26300-SP0",
-  "python": "3.14.3",
+  "mode": "docker",
+  "platform": "Linux container on Windows-11-10.0.26300-SP0",
   "candidates": {
     "candidate_01": {
-      "start_seconds": 2.024264,
+      "start_seconds": 30.50766,
       "suggest": {
         "count": 8,
-        "mean_seconds": 0.000356,
-        "max_seconds": 0.000548
+        "mean_seconds": 0.002095,
+        "max_seconds": 0.003055
       },
       "suggest_seconds": [
-        0.000491,
-        0.000307,
-        0.000197,
-        0.000389,
-        0.00029,
-        0.000375,
-        0.000252,
-        0.000548
+        0.003055,
+        0.001891,
+        0.002255,
+        0.001791,
+        0.0017,
+        0.001729,
+        0.002657,
+        0.001679
       ],
       "record": {
         "count": 8,
-        "mean_seconds": 2.013028,
-        "max_seconds": 5.020741
+        "mean_seconds": 2.622591,
+        "max_seconds": 9.118473
       },
       "violations": [],
       "warnings": 0,
@@ -34,31 +33,33 @@
         "conflict": 1,
         "unclear": 1
       },
-      "peak_rss_bytes": 4890787840,
+      "python": "3.11.18",
+      "peak_cgroup_bytes": 6010597376,
       "vram_bytes": 0,
-      "model_size_bytes": 4950379724
+      "model_size_bytes": 4950379724,
+      "model_failures": 0
     },
     "candidate_02": {
-      "start_seconds": 3.032362,
+      "start_seconds": 13.807456,
       "suggest": {
         "count": 8,
-        "mean_seconds": 0.000401,
-        "max_seconds": 0.000761
+        "mean_seconds": 0.004221,
+        "max_seconds": 0.011791
       },
       "suggest_seconds": [
-        0.000761,
-        0.000525,
-        0.000343,
-        0.000334,
-        0.000286,
-        0.000329,
-        0.000301,
-        0.00033
+        0.011791,
+        0.001672,
+        0.011783,
+        0.001707,
+        0.001364,
+        0.001726,
+        0.002161,
+        0.001567
       ],
       "record": {
         "count": 8,
-        "mean_seconds": 2.471091,
-        "max_seconds": 6.626596
+        "mean_seconds": 4.518503,
+        "max_seconds": 8.897273
       },
       "violations": [],
       "warnings": 0,
@@ -69,31 +70,33 @@
         "verified": 1,
         "unclear": 1
       },
-      "peak_rss_bytes": 4874395648,
+      "python": "3.11.18",
+      "peak_cgroup_bytes": 5956341760,
       "vram_bytes": 0,
-      "model_size_bytes": 4950379724
+      "model_size_bytes": 4950379724,
+      "model_failures": 0
     },
     "candidate_03": {
-      "start_seconds": 280.568119,
+      "start_seconds": 14.093268,
       "suggest": {
         "count": 8,
-        "mean_seconds": 0.000407,
-        "max_seconds": 0.000654
+        "mean_seconds": 0.002432,
+        "max_seconds": 0.005413
       },
       "suggest_seconds": [
-        0.000534,
-        0.000654,
-        0.000339,
-        0.000279,
-        0.000363,
-        0.000368,
-        0.000319,
-        0.000397
+        0.005413,
+        0.00229,
+        0.001747,
+        0.001972,
+        0.002333,
+        0.001594,
+        0.002311,
+        0.001796
       ],
       "record": {
         "count": 8,
-        "mean_seconds": 2.100022,
-        "max_seconds": 3.829598
+        "mean_seconds": 2.507025,
+        "max_seconds": 5.318445
       },
       "violations": [],
       "warnings": 0,
@@ -103,31 +106,33 @@
         "verified": 1,
         "unclear": 1
       },
-      "peak_rss_bytes": 4848758784,
+      "python": "3.11.18",
+      "peak_cgroup_bytes": 5547790336,
       "vram_bytes": 0,
-      "model_size_bytes": 4950379724
+      "model_size_bytes": 4950379724,
+      "model_failures": 0
     },
     "candidate_04": {
-      "start_seconds": 1.6529,
+      "start_seconds": 14.452125,
       "suggest": {
         "count": 8,
-        "mean_seconds": 0.000312,
-        "max_seconds": 0.000432
+        "mean_seconds": 0.002026,
+        "max_seconds": 0.003042
       },
       "suggest_seconds": [
-        0.000333,
-        0.000356,
-        0.000346,
-        0.000432,
-        0.000266,
-        0.00025,
-        0.000281,
-        0.000231
+        0.003042,
+        0.002393,
+        0.002164,
+        0.001437,
+        0.001641,
+        0.001725,
+        0.001854,
+        0.001951
       ],
       "record": {
         "count": 8,
-        "mean_seconds": 1.721996,
-        "max_seconds": 3.724971
+        "mean_seconds": 3.268155,
+        "max_seconds": 8.378373
       },
       "violations": [],
       "warnings": 0,
@@ -137,31 +142,33 @@
         "conflict": 1,
         "unclear": 2
       },
-      "peak_rss_bytes": 4837920768,
+      "python": "3.11.18",
+      "peak_cgroup_bytes": 5935280128,
       "vram_bytes": 0,
-      "model_size_bytes": 4950379724
+      "model_size_bytes": 4950379724,
+      "model_failures": 0
     },
     "candidate_05": {
-      "start_seconds": 1.619281,
+      "start_seconds": 13.029511,
       "suggest": {
         "count": 8,
-        "mean_seconds": 0.000304,
-        "max_seconds": 0.000372
+        "mean_seconds": 0.00339,
+        "max_seconds": 0.012235
       },
       "suggest_seconds": [
-        0.000372,
-        0.000234,
-        0.000334,
-        0.000327,
-        0.000293,
-        0.000254,
-        0.000292,
-        0.000328
+        0.003214,
+        0.001845,
+        0.002423,
+        0.002,
+        0.001628,
+        0.001808,
+        0.012235,
+        0.001965
       ],
       "record": {
         "count": 8,
-        "mean_seconds": 1.893481,
-        "max_seconds": 5.141487
+        "mean_seconds": 4.044706,
+        "max_seconds": 6.861126
       },
       "violations": [],
       "warnings": 0,
@@ -172,31 +179,33 @@
         "verified": 1,
         "unclear": 1
       },
-      "peak_rss_bytes": 4907352064,
+      "python": "3.11.18",
+      "peak_cgroup_bytes": 5733044224,
       "vram_bytes": 0,
-      "model_size_bytes": 4950379724
+      "model_size_bytes": 4950379724,
+      "model_failures": 0
     },
     "candidate_06": {
-      "start_seconds": 1.63745,
+      "start_seconds": 12.308248,
       "suggest": {
         "count": 8,
-        "mean_seconds": 0.00129,
-        "max_seconds": 0.005269
+        "mean_seconds": 0.003138,
+        "max_seconds": 0.008599
       },
       "suggest_seconds": [
-        0.000304,
-        0.000391,
-        0.000349,
-        0.000253,
-        0.000258,
-        0.005269,
-        0.003179,
-        0.000321
+        0.00156,
+        0.005251,
+        0.001988,
+        0.008599,
+        0.001796,
+        0.00207,
+        0.00211,
+        0.001726
       ],
       "record": {
         "count": 8,
-        "mean_seconds": 1.04582,
-        "max_seconds": 1.997219
+        "mean_seconds": 3.665262,
+        "max_seconds": 9.215897
       },
       "violations": [],
       "warnings": 0,
@@ -206,153 +215,229 @@
         "verified": 1,
         "supported": 1
       },
-      "peak_rss_bytes": 4970332160,
+      "python": "3.11.18",
+      "peak_cgroup_bytes": 5978628096,
       "vram_bytes": 0,
-      "model_size_bytes": 4950379724
+      "model_size_bytes": 4950379724,
+      "model_failures": 0
     }
   },
   "model": "qwen2.5-coder:7b",
   "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
   "ollama": "0.40.26",
-  "memory_method": "Peak simultaneous RSS sampled at ~100ms of submission process tree plus local Ollama server and runners. Shared pages may be counted twice. VRAM from Ollama after each run. CPU requested.",
-  "sampler": "psutil 7.2.2",
-  "rank_seconds": 0.142022,
+  "image_id": "sha256:e79917dd7c991034564b22f33bb0ae0336b7ddaf846ee87a4a6a6a1e45add2f1",
+  "transport": "Windows --cmd with Docker path translation",
+  "harness_python": "3.14.3",
+  "memory_method": "Container cgroup peak through report, including Ollama and file cache. VRAM from Ollama at report time. No GPU requested.",
+  "rank_seconds": 0.950356,
   "ranking_permutation_equal": true,
-  "repeat_equal": "candidate_04",
-  "ai_only_controls_passed": 6,
-  "candidate_03_repeat": {
-    "reason": "Investigate a single high preparation time. Original observation retained. No cause established.",
-    "times": {
-      "start": {
-        "count": 1,
-        "mean_seconds": 1.998961,
-        "max_seconds": 1.998961
-      },
+  "ai_only_controls": {
+    "candidate_01": {
+      "turns": 10,
+      "start_seconds": 17.252609,
       "suggest": {
-        "count": 8,
-        "mean_seconds": 0.000368,
-        "max_seconds": 0.000462
-      },
-      "asked": {
-        "count": 8,
-        "mean_seconds": 0.000326,
-        "max_seconds": 0.000441
+        "count": 10,
+        "mean_seconds": 0.001094,
+        "max_seconds": 0.001594
       },
       "record": {
-        "count": 8,
-        "mean_seconds": 1.729742,
-        "max_seconds": 2.749356
+        "count": 10,
+        "mean_seconds": 0.001769,
+        "max_seconds": 0.003769
       },
-      "notes": {
-        "count": 8,
-        "mean_seconds": 0.000442,
-        "max_seconds": 0.000599
+      "suggest_seconds": [
+        0.001323,
+        0.000823,
+        0.001594,
+        0.000938,
+        0.001578,
+        0.000882,
+        0.001072,
+        0.000976,
+        0.000875,
+        0.000878
+      ],
+      "violations": [],
+      "warnings": 0,
+      "python": "3.11.18",
+      "peak_cgroup_bytes": 6097641472,
+      "vram_bytes": 0,
+      "model_size_bytes": 4950379724,
+      "model_failures": 0
+    },
+    "candidate_02": {
+      "turns": 10,
+      "start_seconds": 12.005701,
+      "suggest": {
+        "count": 10,
+        "mean_seconds": 0.001058,
+        "max_seconds": 0.002756
       },
-      "report": {
-        "count": 1,
-        "mean_seconds": 0.001048,
-        "max_seconds": 0.001048
-      }
-    },
-    "same_brief_notes_report": true
-  },
-  "ai_only_controls": {
-    "ai_candidate_01": {
-      "start_seconds": 2.02436,
+      "record": {
+        "count": 10,
+        "mean_seconds": 0.001354,
+        "max_seconds": 0.003744
+      },
       "suggest_seconds": [
-        0.000375,
-        0.000156,
-        0.00038,
-        0.000181,
-        0.000145,
-        0.000128,
-        0.000256,
-        0.00013,
-        0.000148,
-        0.000134
+        0.002756,
+        0.001073,
+        0.000867,
+        0.000761,
+        0.001227,
+        0.000718,
+        0.000681,
+        0.000904,
+        0.000861,
+        0.000733
       ],
-      "violations": []
+      "violations": [],
+      "warnings": 0,
+      "python": "3.11.18",
+      "peak_cgroup_bytes": 5815599104,
+      "vram_bytes": 0,
+      "model_size_bytes": 4950379724,
+      "model_failures": 0
     },
-    "ai_candidate_02": {
-      "start_seconds": 1.860436,
+    "candidate_03": {
+      "turns": 10,
+      "start_seconds": 11.712567,
+      "suggest": {
+        "count": 10,
+        "mean_seconds": 0.001021,
+        "max_seconds": 0.002103
+      },
+      "record": {
+        "count": 10,
+        "mean_seconds": 0.001638,
+        "max_seconds": 0.004649
+      },
       "suggest_seconds": [
-        0.000358,
-        0.000153,
-        0.000214,
-        0.000123,
-        0.00013,
-        0.000133,
-        0.000138,
-        0.000148,
-        0.000141,
-        0.000198
+        0.002103,
+        0.001198,
+        0.000956,
+        0.000704,
+        0.001061,
+        0.000833,
+        0.000835,
+        0.000874,
+        0.00072,
+        0.000923
       ],
-      "violations": []
+      "violations": [],
+      "warnings": 0,
+      "python": "3.11.18",
+      "peak_cgroup_bytes": 5493592064,
+      "vram_bytes": 0,
+      "model_size_bytes": 4950379724,
+      "model_failures": 0
     },
-    "ai_candidate_03": {
-      "start_seconds": 1.934176,
+    "candidate_04": {
+      "turns": 10,
+      "start_seconds": 12.075019,
+      "suggest": {
+        "count": 10,
+        "mean_seconds": 0.00194,
+        "max_seconds": 0.004992
+      },
+      "record": {
+        "count": 10,
+        "mean_seconds": 0.002261,
+        "max_seconds": 0.005128
+      },
       "suggest_seconds": [
-        0.000367,
-        0.000123,
-        0.000234,
-        0.000143,
-        0.000212,
-        0.000145,
-        0.000132,
-        0.000268,
-        0.000127,
-        0.000104
+        0.004992,
+        0.001866,
+        0.001673,
+        0.001541,
+        0.002667,
+        0.00218,
+        0.001201,
+        0.00107,
+        0.001072,
+        0.001143
       ],
-      "violations": []
+      "violations": [],
+      "warnings": 0,
+      "python": "3.11.18",
+      "peak_cgroup_bytes": 5606105088,
+      "vram_bytes": 0,
+      "model_size_bytes": 4950379724,
+      "model_failures": 0
     },
-    "ai_candidate_04": {
-      "start_seconds": 1.470385,
+    "candidate_05": {
+      "turns": 10,
+      "start_seconds": 11.060978,
+      "suggest": {
+        "count": 10,
+        "mean_seconds": 0.001205,
+        "max_seconds": 0.001966
+      },
+      "record": {
+        "count": 10,
+        "mean_seconds": 0.001512,
+        "max_seconds": 0.00232
+      },
       "suggest_seconds": [
-        0.000358,
-        0.000154,
-        0.000225,
-        0.000152,
-        0.000257,
-        0.000152,
-        0.000133,
-        0.000182,
-        0.000215,
-        0.000299
+        0.001409,
+        0.001966,
+        0.000879,
+        0.001505,
+        0.000969,
+        0.00116,
+        0.001394,
+        0.000819,
+        0.000873,
+        0.001078
       ],
-      "violations": []
+      "violations": [],
+      "warnings": 0,
+      "python": "3.11.18",
+      "peak_cgroup_bytes": 5804830720,
+      "vram_bytes": 0,
+      "model_size_bytes": 4950379724,
+      "model_failures": 0
     },
-    "ai_candidate_05": {
-      "start_seconds": 1.531335,
+    "candidate_06": {
+      "turns": 10,
+      "start_seconds": 11.470523,
+      "suggest": {
+        "count": 10,
+        "mean_seconds": 0.001385,
+        "max_seconds": 0.002809
+      },
+      "record": {
+        "count": 10,
+        "mean_seconds": 0.002249,
+        "max_seconds": 0.005335
+      },
       "suggest_seconds": [
-        0.000366,
-        0.000173,
-        0.000219,
-        0.000131,
-        0.000128,
-        0.000125,
-        0.000148,
-        0.000152,
-        0.000131,
-        0.000115
+        0.002809,
+        0.001539,
+        0.001134,
+        0.001071,
+        0.001278,
+        0.000891,
+        0.001293,
+        0.001209,
+        0.00139,
+        0.001233
       ],
-      "violations": []
-    },
-    "ai_candidate_06": {
-      "start_seconds": 1.711945,
-      "suggest_seconds": [
-        0.000338,
-        0.000143,
-        0.000208,
-        0.000146,
-        0.000115,
-        0.000158,
-        0.000187,
-        0.000129,
-        0.000115,
-        0.000122
-      ],
-      "violations": []
+      "violations": [],
+      "warnings": 0,
+      "python": "3.11.18",
+      "peak_cgroup_bytes": 5758185472,
+      "vram_bytes": 0,
+      "model_size_bytes": 4950379724,
+      "model_failures": 0
     }
   },
-  "scope": "Six scripted copilot interviews using shared job, eight answers each. Memory sampled for copilot runs. AI-only negative controls tested separately. Local host only, no Docker or GPU measurement."
+  "repeat_equal": "candidate_04",
+  "ai_only_controls_passed": 6,
+  "scope": "Six CPU copilot replays of eight answers each and six AI-only control interviews of ten replies each. Controls alternate grading instructions and uncertainty. The harness also ran ranking in both orders and repeated candidate_04 twice. Timings below exclude the repeat pair.",
+  "validation": {
+    "passed": 16,
+    "warnings": 0,
+    "time_violations": 0,
+    "model_review_errors_logged": 0
+  }
 }

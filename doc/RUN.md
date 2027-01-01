@@ -13,11 +13,18 @@ On Windows, start Docker Desktop and wait for the engine. The following command 
 
     powershell.exe -NoProfile -File .\check-docker.ps1 -Kit "C:\path\to\starter-kit"
 
-To run a single interview, switch to the original starter-kit directory after building the image.
+The supplied harness rejects Windows drive letters in its Docker mount path. On Windows, validate.py selects the harness's `--cmd` option and windows_docker.py maps the prepared data directory to `/data` read-only with networking disabled. It passes subsequent requests and replies through unchanged.
+
+To run a single interview, switch to the original starter-kit directory after building the image. On Linux use
 
     python -m harness run --docker-image submission --candidate candidates/candidate_04 --mode ai_only
 
-Use the harness option `--gpus all` on machines configured for an NVIDIA GPU. No API keys, host Ollama installation or published ports are needed for the container.
+On Windows PowerShell, from the starter kit, set the path to the launcher and run
+
+    $launcher = "D:/AI Interviewer/Day12.6/windows_docker.py"
+    python -m harness run --cmd "python -u '$launcher'" --candidate candidates/candidate_04 --mode ai_only
+
+The Linux harness supports `--gpus all` on machines configured for an NVIDIA GPU. The Windows launcher tests the CPU path. No API keys, host Ollama installation or published ports are needed for the container.
 
 ## Local development
 
@@ -40,6 +47,8 @@ The entry point reads one JSON message per line. It accepts `--engine rules` for
 
 ## Reading the measurements
 
-The root latency.json records a Windows CPU run using scripted copilot answers, including a shared local model process. Container startup, cold loads, GPU memory and timings may differ. Harness acceptance checks the protocol, evidence locations and time limits. Model judgments remain provisional. Inspect the cited lines before relying on them.
+The root latency.json records CPU measurements from Docker Desktop on Windows with the model inside the Linux image. Preparation includes a new model process for each candidate. Peak memory includes all processes in the container and the file cache charged to its cgroup. Ollama reports the GPU allocation at report time. Startup and inference timings may differ on the evaluation machine.
+
+Each validation run writes a new directory under runs/. For custom paths use validate.py with --out and a fresh directory. A successful run checks the protocol, evidence locations, time limits and ranking order under permutation. It cannot establish whether a model judgment is correct. Inspect the cited lines before relying on them.
 
 The starter metadata reader and JSON protocol loop adapt the supplied starter kit's examples/docker/copilot.py.
