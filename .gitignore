@@ -5,3 +5,15 @@ __pycache__/
 runs/
 candidates/
 *.db
+
+node_modules/
+dist/
+.sessions/
+reports/
+*.log
+preview*.png
+*.pdf
+*.zip
+*.bundle
+backend/tmp*/
+*.tmp

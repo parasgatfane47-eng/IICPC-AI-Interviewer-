@@ -1,0 +1,202 @@
+.competition .heading,
+.competition .actions,
+.competition .savedRow {
+  flex-wrap: wrap;
+}
+.compTabs {
+  background: #edece9;
+  border-radius: 12px;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+}
+.compTabs button {
+  padding: 9px 15px;
+  font-size: 13px;
+  border-radius: 9px;
+  color: var(--text);
+}
+.compTabs [aria-pressed="true"] {
+  background: white;
+  color: #252427;
+  box-shadow: 0 1px 4px #31271714;
+}
+.compCard {
+  display: grid;
+  width: 100%;
+  padding: 18px;
+  gap: 9px;
+  justify-content: stretch;
+  text-align: left;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  min-height: 94px;
+}
+.compCard:hover,
+.compCard[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: #ae3a17;
+}
+.compCard[aria-pressed="true"] {
+  background: var(--tint);
+}
+.compCard span:last-child,
+.competition summary {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.compCard.choice {
+  margin-bottom: 12px;
+}
+.choice strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.beginCompetition {
+  width: 100%;
+  margin-top: 10px;
+}
+.competition form .actions,
+.competition section > .actions,
+.exportSession {
+  margin-top: 20px;
+}
+.competition progress {
+  width: 100%;
+  height: 6px;
+  margin: 12px 0 5px;
+  accent-color: var(--accent);
+}
+.compTag {
+  font-weight: 650;
+  color: #b13e20;
+  font-size: 13px;
+}
+.competition .compQuestion {
+  font-size: 21px;
+  line-height: 1.45;
+  margin: 16px 0 10px;
+}
+.competition .textBtn {
+  color: #ba401a;
+  font-weight: 650;
+}
+.endLink {
+  margin-top: 19px;
+  color: var(--text);
+  font-size: 13px;
+}
+.competition .noteList,
+.competition .savedRow,
+.competition .boardRow,
+.competition .compRating {
+  border-top: 1px solid var(--edge);
+  padding: 15px 0;
+}
+.competition .noteList:last-child,
+.competition .savedRow:last-child {
+  padding-bottom: 0;
+}
+.noteList b {
+  border-radius: 8px;
+  background: #f1f0ef;
+  padding: 4px 9px;
+  font-size: 12px;
+}
+.verified b,
+.resolved b {
+  background: #e0f4e9;
+  color: #116548;
+}
+.contradicted b {
+  background: #ffe8df;
+  color: #ac3b24;
+}
+.competition details {
+  margin-top: 12px;
+}
+.competition summary {
+  cursor: pointer;
+  color: #494850;
+  font-weight: 550;
+}
+.competition summary:hover {
+  color: var(--accent);
+}
+.competition li {
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+.competition blockquote,
+.competition .gitQuote {
+  margin: 12px 0;
+  background: #f8f7f5;
+  padding: 14px;
+  border-radius: 9px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+.compRating b {
+  white-space: nowrap;
+  font-size: 13px;
+}
+.jobText {
+  white-space: pre-wrap;
+}
+.competition .verdictTitle {
+  margin: 6px 0 10px;
+  font-size: 25px;
+}
+.competition .snippet {
+  background: #252529;
+  color: #f7f7f8;
+  border-radius: 10px;
+  margin-top: 12px;
+  overflow: hidden;
+}
+.competition .snippet div {
+  padding: 10px 12px;
+  color: #e9dfcb;
+  font-size: 12px;
+  border-bottom: 1px solid #ffffff22;
+}
+.competition .snippet pre {
+  margin: 0;
+  padding: 10px 0;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.7;
+  display: grid;
+  grid-template-columns: max-content;
+  min-width: 100%;
+}
+.competition .snippet i {
+  display: inline-block;
+  width: 44px;
+  text-align: right;
+  margin-right: 14px;
+  color: #b5b4bd;
+  font-style: normal;
+}
+.competition .focusLine {
+  background: #884324;
+  color: white;
+}
+@media (max-width: 650px) {
+  .competition .pair,
+  .competition .columns {
+    grid-template-columns: 1fr;
+  }
+  .competition .panel {
+    padding: 17px;
+  }
+  .competition .compCard {
+    min-height: 76px;
+  }
+  .compTabs button {
+    padding: 9px 12px;
+  }
+}
