@@ -1,0 +1,358 @@
+{
+  "mode": "local",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.3",
+  "candidates": {
+    "candidate_01": {
+      "start_seconds": 2.024264,
+      "suggest": {
+        "count": 8,
+        "mean_seconds": 0.000356,
+        "max_seconds": 0.000548
+      },
+      "suggest_seconds": [
+        0.000491,
+        0.000307,
+        0.000197,
+        0.000389,
+        0.00029,
+        0.000375,
+        0.000252,
+        0.000548
+      ],
+      "record": {
+        "count": 8,
+        "mean_seconds": 2.013028,
+        "max_seconds": 5.020741
+      },
+      "violations": [],
+      "warnings": 0,
+      "checks": {
+        "unrelated": 2,
+        "verified": 2,
+        "supported": 2,
+        "conflict": 1,
+        "unclear": 1
+      },
+      "peak_rss_bytes": 4890787840,
+      "vram_bytes": 0,
+      "model_size_bytes": 4950379724
+    },
+    "candidate_02": {
+      "start_seconds": 3.032362,
+      "suggest": {
+        "count": 8,
+        "mean_seconds": 0.000401,
+        "max_seconds": 0.000761
+      },
+      "suggest_seconds": [
+        0.000761,
+        0.000525,
+        0.000343,
+        0.000334,
+        0.000286,
+        0.000329,
+        0.000301,
+        0.00033
+      ],
+      "record": {
+        "count": 8,
+        "mean_seconds": 2.471091,
+        "max_seconds": 6.626596
+      },
+      "violations": [],
+      "warnings": 0,
+      "checks": {
+        "supported": 1,
+        "unrelated": 4,
+        "conflict": 1,
+        "verified": 1,
+        "unclear": 1
+      },
+      "peak_rss_bytes": 4874395648,
+      "vram_bytes": 0,
+      "model_size_bytes": 4950379724
+    },
+    "candidate_03": {
+      "start_seconds": 280.568119,
+      "suggest": {
+        "count": 8,
+        "mean_seconds": 0.000407,
+        "max_seconds": 0.000654
+      },
+      "suggest_seconds": [
+        0.000534,
+        0.000654,
+        0.000339,
+        0.000279,
+        0.000363,
+        0.000368,
+        0.000319,
+        0.000397
+      ],
+      "record": {
+        "count": 8,
+        "mean_seconds": 2.100022,
+        "max_seconds": 3.829598
+      },
+      "violations": [],
+      "warnings": 0,
+      "checks": {
+        "supported": 3,
+        "unrelated": 3,
+        "verified": 1,
+        "unclear": 1
+      },
+      "peak_rss_bytes": 4848758784,
+      "vram_bytes": 0,
+      "model_size_bytes": 4950379724
+    },
+    "candidate_04": {
+      "start_seconds": 1.6529,
+      "suggest": {
+        "count": 8,
+        "mean_seconds": 0.000312,
+        "max_seconds": 0.000432
+      },
+      "suggest_seconds": [
+        0.000333,
+        0.000356,
+        0.000346,
+        0.000432,
+        0.000266,
+        0.00025,
+        0.000281,
+        0.000231
+      ],
+      "record": {
+        "count": 8,
+        "mean_seconds": 1.721996,
+        "max_seconds": 3.724971
+      },
+      "violations": [],
+      "warnings": 0,
+      "checks": {
+        "supported": 3,
+        "unrelated": 2,
+        "conflict": 1,
+        "unclear": 2
+      },
+      "peak_rss_bytes": 4837920768,
+      "vram_bytes": 0,
+      "model_size_bytes": 4950379724
+    },
+    "candidate_05": {
+      "start_seconds": 1.619281,
+      "suggest": {
+        "count": 8,
+        "mean_seconds": 0.000304,
+        "max_seconds": 0.000372
+      },
+      "suggest_seconds": [
+        0.000372,
+        0.000234,
+        0.000334,
+        0.000327,
+        0.000293,
+        0.000254,
+        0.000292,
+        0.000328
+      ],
+      "record": {
+        "count": 8,
+        "mean_seconds": 1.893481,
+        "max_seconds": 5.141487
+      },
+      "violations": [],
+      "warnings": 0,
+      "checks": {
+        "unrelated": 3,
+        "supported": 2,
+        "conflict": 1,
+        "verified": 1,
+        "unclear": 1
+      },
+      "peak_rss_bytes": 4907352064,
+      "vram_bytes": 0,
+      "model_size_bytes": 4950379724
+    },
+    "candidate_06": {
+      "start_seconds": 1.63745,
+      "suggest": {
+        "count": 8,
+        "mean_seconds": 0.00129,
+        "max_seconds": 0.005269
+      },
+      "suggest_seconds": [
+        0.000304,
+        0.000391,
+        0.000349,
+        0.000253,
+        0.000258,
+        0.005269,
+        0.003179,
+        0.000321
+      ],
+      "record": {
+        "count": 8,
+        "mean_seconds": 1.04582,
+        "max_seconds": 1.997219
+      },
+      "violations": [],
+      "warnings": 0,
+      "checks": {
+        "unrelated": 4,
+        "unclear": 2,
+        "verified": 1,
+        "supported": 1
+      },
+      "peak_rss_bytes": 4970332160,
+      "vram_bytes": 0,
+      "model_size_bytes": 4950379724
+    }
+  },
+  "model": "qwen2.5-coder:7b",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "ollama": "0.40.26",
+  "memory_method": "Peak simultaneous RSS sampled at ~100ms of submission process tree plus local Ollama server and runners. Shared pages may be counted twice. VRAM from Ollama after each run. CPU requested.",
+  "sampler": "psutil 7.2.2",
+  "rank_seconds": 0.142022,
+  "ranking_permutation_equal": true,
+  "repeat_equal": "candidate_04",
+  "ai_only_controls_passed": 6,
+  "candidate_03_repeat": {
+    "reason": "Investigate a single high preparation time. Original observation retained. No cause established.",
+    "times": {
+      "start": {
+        "count": 1,
+        "mean_seconds": 1.998961,
+        "max_seconds": 1.998961
+      },
+      "suggest": {
+        "count": 8,
+        "mean_seconds": 0.000368,
+        "max_seconds": 0.000462
+      },
+      "asked": {
+        "count": 8,
+        "mean_seconds": 0.000326,
+        "max_seconds": 0.000441
+      },
+      "record": {
+        "count": 8,
+        "mean_seconds": 1.729742,
+        "max_seconds": 2.749356
+      },
+      "notes": {
+        "count": 8,
+        "mean_seconds": 0.000442,
+        "max_seconds": 0.000599
+      },
+      "report": {
+        "count": 1,
+        "mean_seconds": 0.001048,
+        "max_seconds": 0.001048
+      }
+    },
+    "same_brief_notes_report": true
+  },
+  "ai_only_controls": {
+    "ai_candidate_01": {
+      "start_seconds": 2.02436,
+      "suggest_seconds": [
+        0.000375,
+        0.000156,
+        0.00038,
+        0.000181,
+        0.000145,
+        0.000128,
+        0.000256,
+        0.00013,
+        0.000148,
+        0.000134
+      ],
+      "violations": []
+    },
+    "ai_candidate_02": {
+      "start_seconds": 1.860436,
+      "suggest_seconds": [
+        0.000358,
+        0.000153,
+        0.000214,
+        0.000123,
+        0.00013,
+        0.000133,
+        0.000138,
+        0.000148,
+        0.000141,
+        0.000198
+      ],
+      "violations": []
+    },
+    "ai_candidate_03": {
+      "start_seconds": 1.934176,
+      "suggest_seconds": [
+        0.000367,
+        0.000123,
+        0.000234,
+        0.000143,
+        0.000212,
+        0.000145,
+        0.000132,
+        0.000268,
+        0.000127,
+        0.000104
+      ],
+      "violations": []
+    },
+    "ai_candidate_04": {
+      "start_seconds": 1.470385,
+      "suggest_seconds": [
+        0.000358,
+        0.000154,
+        0.000225,
+        0.000152,
+        0.000257,
+        0.000152,
+        0.000133,
+        0.000182,
+        0.000215,
+        0.000299
+      ],
+      "violations": []
+    },
+    "ai_candidate_05": {
+      "start_seconds": 1.531335,
+      "suggest_seconds": [
+        0.000366,
+        0.000173,
+        0.000219,
+        0.000131,
+        0.000128,
+        0.000125,
+        0.000148,
+        0.000152,
+        0.000131,
+        0.000115
+      ],
+      "violations": []
+    },
+    "ai_candidate_06": {
+      "start_seconds": 1.711945,
+      "suggest_seconds": [
+        0.000338,
+        0.000143,
+        0.000208,
+        0.000146,
+        0.000115,
+        0.000158,
+        0.000187,
+        0.000129,
+        0.000115,
+        0.000122
+      ],
+      "violations": []
+    }
+  },
+  "scope": "Six scripted copilot interviews using shared job, eight answers each. Memory sampled for copilot runs. AI-only negative controls tested separately. Local host only, no Docker or GPU measurement."
+}

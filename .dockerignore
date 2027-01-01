@@ -1,0 +1,5 @@
+*
+!*.py
+!services/
+!services/*.py
+**/__pycache__/
