@@ -31,8 +31,46 @@ def identity_matches(resume, email):
         return False
     return bool(re.search(r"https?://"+re.escape(domain[6:])+"/"+re.escape(handle)+r"(?=[/\s|]|$)",resume,re.I))
 
+def disclaims_work(answer, project):
+    """Only whole statements about the entire project. Never classify a denied subtask."""
+    text = " ".join(answer.casefold().replace("’", "'").split()).strip(" .!")
+    target = r"(?:this project|the project|" + re.escape(project.casefold()) + ")"
+    return bool(re.fullmatch(
+        r"(?:i confirm(?: that)? )?i (?:"
+        r"(?:did not|didn't) (?:contribute (?:anything )?to|work on|implement any part of|write any code for) "
+        + target + r"|made no contributions? to " + target +
+        r"|had no (?:role|involvement|part) in " + target + r")", text))
+
+
+def contribution(rows, project, authors, last_change):
+    positive = ownership(rows, authors, last_change)
+    denials = [r for r in rows if r.get("disclaimer")]
+    if not denials:
+        if positive:
+            return "Author", positive, "A personal revision and a separate explanation link to the same code."
+        return "Inconclusive", [], "Missing a linked personal revision and separate code explanation."
+    first = denials[0]
+    i = rows.index(first)
+    prior_claim = any(re.search(
+        r"\b(?:I|we) (?:added|wrote|implemented|changed|fixed|built|contributed|worked|tested|reviewed|"
+        r"designed|maintained|helped|documented|developed|created|authored|debugged|deployed)\b",
+        r["answer"], re.I) for r in rows[:i])
+    if (positive or prior_claim or len(denials) != 2 or i + 1 >= len(rows) or rows[i+1] is not denials[1]
+            or not denials[1].get("confirmed") or len(rows) != i + 2):
+        return "Inconclusive", [], "Contribution needs clarification or the statements changed."
+    code = next((e for e in first["evidence"] if e["type"] == "code"), None)
+    if not code or code["repo"] != project["repo"]:
+        return "Inconclusive", [], "No related source excerpt for the project."
+    return ("Not Author", [first["evidence"][0], denials[1]["evidence"][0], code],
+            "Candidate twice explicitly denied any contribution. Code identifies the scope only.")
+
+
 def ownership(rows, authors, last_change):
     """Require two distinct replies and one common revision. Never infer denial from missing history."""
+    if any(re.search(r"\b(?:i retract|i take back|not my (?:code|change|commit)|"
+                     r"i (?:did not|didn't|didn’t) (?:write|author|make|implement|add))\b",
+                     row["answer"], re.I) for row in rows):
+        return []
     for revision in rows:
         if not revision["matched"] or revision["topic"]!="git":
             continue

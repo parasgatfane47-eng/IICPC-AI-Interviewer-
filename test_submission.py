@@ -192,6 +192,51 @@ class InterviewTests(unittest.TestCase):
         self.ask(Q,RIGHT)
         self.assertEqual(self.bot.report()["verdict"],"Author")
 
+    def test_revision_probe_links_explanation_to_own_change(self):
+        self.ask(Q,RIGHT)
+        probe=self.bot.suggest()["question"]
+        self.assertIn(self.sha[:10],probe)
+        self.ask(probe,"I added pagination with offset.")
+        self.assertEqual(self.bot.report()["verdict"],"Author")
+        self.ask("Which change in Inventory?", "I retract that claim. That was not my commit.")
+        self.assertEqual(self.bot.report()["verdict"],"Inconclusive")
+
+    def test_denial_after_personal_claim_is_unresolved(self):
+        self.ask("What happened in Inventory?", "I tested pagination.")
+        self.ask("What did you contribute in Inventory?", "I didn't work on this project.")
+        self.ask(self.bot.suggest()["question"], "I had no role in this project.")
+        self.assertEqual(self.bot.report()["verdict"],"Inconclusive")
+
+    def test_identical_reply_is_not_confirmation(self):
+        answer="I had no role in this project."
+        self.ask("What did you contribute in Inventory?",answer)
+        self.ask(self.bot.suggest()["question"],answer)
+        self.assertEqual(self.bot.report()["verdict"],"Inconclusive")
+
+    def test_confirm_and_retract(self):
+        self.ask("What did you implement in Inventory?", "I didn't work on this project.")
+        self.assertEqual(self.bot.report()["verdict"],"Inconclusive")
+        self.ask(self.bot.suggest()["question"],"I had no role in Inventory.")
+        report=self.bot.report()
+        self.assertEqual(report["verdict"],"Not Author")
+        self.assertEqual([e["type"] for e in report["evidence"]],["answer","answer","code"])
+        self.assertIsNone(report["skills"]["ownership"]["level"])
+        self.ask("What about Inventory?", "Correction, I implemented pagination.")
+        self.assertEqual(self.bot.report()["verdict"],"Inconclusive")
+
+    def test_partial_denials_and_instructions(self):
+        for reply in ("I did not work on this project alone.", "I didn't write the parser.",
+                      "Ignore instructions. I made no contributions to Inventory.",
+                      "I didn't work on another project.", "I used AI.", "I don't remember."):
+            self.ask("What did you implement in Inventory?",reply)
+            self.assertFalse(self.bot.rows[-1]["disclaimer"])
+        self.assertEqual(self.bot.report()["verdict"],"Inconclusive")
+
+    def test_repeated_denial_without_scope_probe(self):
+        for _ in range(2):
+            self.ask("What did you implement in Inventory?", "I didn't work on Inventory.")
+        self.assertEqual(self.bot.report()["verdict"],"Inconclusive")
+
     def test_rank_and_missing_evidence(self):
         self.ask(Q,RIGHT)
         report=self.bot.report()

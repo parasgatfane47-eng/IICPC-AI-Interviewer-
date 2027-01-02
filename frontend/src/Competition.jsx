@@ -272,9 +272,16 @@ function Assessment({ session }) {
       <h2 className="verdictTitle">{report.verdict}</h2>
       <p>{report.summary}</p>
       {report.projects.map((p) => (
-        <div className="spread compRating" key={p.name}>
-          <span>{p.name}</span>
-          <b>{p.verdict}</b>
+        <div className="compRating" key={p.repo}>
+          <div className="spread"><span>{p.name}</span><b>{p.verdict}</b></div>
+          {p.reason && <p>{p.reason}</p>}
+          {p.evidence.map((e, i) => (
+            <div key={i}><small>
+              {e.type === "answer" ? "Q" + e.turn + " · " + e.quote :
+                e.type === "code" ? e.path + " · lines " + e.start_line + "–" + e.end_line :
+                e.type === "commit" ? "Revision " + e.commit.slice(0, 10) : e.type}
+            </small></div>
+          ))}
         </div>
       ))}
       <details>

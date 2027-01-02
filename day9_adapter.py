@@ -6,7 +6,7 @@ from services.retrieval125 import index_file
 from services.concepts import manipulation, inspect_answer
 from ranking import rank, requirements, norm
 import re
-from services.rubric121 import depth, best, identity_matches, ownership
+from services.rubric121 import depth, best, identity_matches, contribution, disclaims_work
 from services.live123 import check_return, live_notes, simple_returns
 from services import source_facts
 from services.preparation import check_project, heuristics
@@ -98,16 +98,23 @@ class InterviewCopilot(MinimalCopilot):
             return dict(question=None,reason="Question limit or sufficient recent source examples.")
         if self.follow:
             return self.follow
+        available=self.order
         if self.mode=="ai_only" and self.order:
+            closed={r["repo"] for r in self.rows if r.get("confirmed")}
+            available=[p for p in self.order if p["repo"] not in closed]
+            if not available:
+                return dict(question=None,reason="The candidate confirmed no contribution to each project.")
             covered = all({"program","design","git","testing"} <= {
                 row["topic"] for row in self.rows if row["repo"]==project["repo"] and row["matched"]
-            } for project in self.order)
+            } for project in available)
             if covered:
                 return dict(question=None,reason="Each project has implementation, design, revision and test evidence.")
         if not self.order:
             return dict(question="Which requirement can you demonstrate with a specific example?",reason="No linked project.",area="job_fit")
         n=sum(not r["probe"] for r in self.rows)
-        p=self.order[n%len(self.order)]
+        n=sum(not r["probe"] and r["repo"] in {p["repo"] for p in available}
+              for r in self.rows) if len(available)!=len(self.order) else n
+        p=available[n%len(available)]
         area,question,reason=[
             ("ownership","Which change did you personally implement in {} and how did you check it?","Separate personal contribution from project scope."),
             ("understanding","Walk me through one input in {} and name the function that processes it.","Connect an explanation to a source identifier."),
@@ -115,14 +122,14 @@ class InterviewCopilot(MinimalCopilot):
             ("ownership","Which Git change was yours in {}? Describe the edit and how you checked it.","Check revision and contribution."),
             ("job_fit","Which test in {} would fail if a key behavior changed, and why?","Check test coverage against the job."),
             ("design_reasoning","What would you change in {} if its input grew tenfold?","Probe adaptation to a new constraint.")
-        ][min(n//len(self.order),5)]
+        ][min(n//len(available),5)]
         prompt=question.format(p["name"])
         evidence=[]
-        if n<len(self.order) and p["build_status"]=="failure":
+        if n<len(available) and p["build_status"]=="failure":
             prompt=f'The supplied build of {p["name"]} failed. What would you check first and how would you confirm a fix?'
             evidence=[dict(type="build",repo=p["repo"])]
             reason="Distinguish a build problem from an implementation problem."
-        elif n < len(self.order) and p["claims"]:
+        elif n < len(available) and p["claims"]:
             c=next((item for item in p["claims"] if item.get("missing_markers")),p["claims"][0])
             claim=c["claim"]
             if len(claim)<=220 and not manipulation(claim):
@@ -173,6 +180,8 @@ class InterviewCopilot(MinimalCopilot):
         hit=None
         probe=bool(self.suggestion.get("probe") and q==self.suggestion["question"])
         topic=self.rows[-1]["topic"] if probe else area(q.split("” Which part")[-1])
+        if probe and self.suggestion.get("area")=="ownership" and not self.suggestion.get("confirm_scope"):
+            topic="git"
         if project and not topic:
             topic="program"
         if project and q==self.suggestion["question"] and not probe:
@@ -182,7 +191,16 @@ class InterviewCopilot(MinimalCopilot):
         fact=None
         comparison=None
         semantic=None
-        if project and not blocked and not issues and topic!="git":
+        denial=bool(project and not blocked and disclaims_work(candidate_answer,project["name"]))
+        confirmed=bool(denial and probe and self.suggestion.get("confirm_scope")
+                       and self.rows[-1].get("disclaimer")
+                       and norm(candidate_answer)!=norm(self.rows[-1]["answer"]))
+        if denial:
+            code=next((e for c in project["claims"] for e in c["evidence"] if e["type"]=="code"),None)
+            if code:
+                evidence.append(code)
+            assessment="Reported no contribution. The source identifies the project, not who wrote it."
+        elif project and not blocked and not issues and topic!="git":
             repo=project["repo"]
             comparison=check_return(self.returns[repo],q,a,repo)
             if not comparison and topic in ("program","http"):
@@ -194,7 +212,7 @@ class InterviewCopilot(MinimalCopilot):
             status,assessment,hit,fact=comparison
             evidence.append(hit)
             topic="program"
-        elif project and not blocked and not issues and topic=="git":
+        elif project and not blocked and not issues and not denial and topic=="git":
             repo=project["repo"]
             for sha,_,subject in self.history[repo]:
                 ids=re.findall(r"\b[a-f0-9]{7,40}\b",a.lower()) or re.findall(r"\b[a-f0-9]{7,40}\b",q.lower())
@@ -202,13 +220,15 @@ class InterviewCopilot(MinimalCopilot):
                     hit=dict(type="commit",repo=repo,commit=sha)
                     evidence.append(hit)
                     break
-        elif project and not blocked and not issues:
+        elif project and not blocked and not issues and not denial:
             semantic=review(self.blocks[repo],repo,q,a,topic,model=self.engine!="rules")
             if semantic:
                 hit=semantic["citation"]
                 evidence.append(hit)
         matched=bool(hit and topic=="git")
-        if semantic:
+        if denial:
+            matched=False
+        elif semantic:
             matched=bool(semantic["level"])
             assessment=semantic["reason"]
         elif comparison:
@@ -247,24 +267,41 @@ class InterviewCopilot(MinimalCopilot):
         level=semantic["level"] if semantic else depth(a,matched)
         if comparison and status=="verified" and len(fact)==5 and fact[3] in ("compare","slice","guard","merge"):
             level=2
+        if denial:
+            self.follow=follow=None
+            if not confirmed and not self.suggestion.get("confirm_scope") and turn<10:
+                follow=(f'For {project["name"]}, did you mean just one task or the entire project? '
+                        "What part, if any, did you personally contribute?")
+                self.follow=dict(question=follow,project=project["name"],area="ownership",
+                                 reason="Clarify scope before recording a denial.",probe=True,confirm_scope=True)
+        elif (matched and topic=="program" and level and level>=2 and not probe and not follow
+              and turn<10 and hit["type"]=="code" and not any(
+                  r["repo"]==hit["repo"] and r["topic"]=="git" for r in self.rows)):
+            sha=self.last_change(hit)
+            follow=(f'In {project["name"]}, what changed in revision {sha[:10]} at '
+                    f'{hit["path"]} line {hit["start_line"]}, and which part, if any, was yours?')
+            self.follow=dict(question=follow,project=project["name"],area="ownership",probe=True,
+                             reason="Connect this explanation to a specific revision.",
+                             evidence=[hit,dict(type="commit",repo=hit["repo"],commit=sha)])
         self.rows.append(dict(question=q,topic=topic,repo=project["repo"] if project else None,
                               status=status,fact=fact,level=level,answer=candidate_answer.strip(),
                               review_label=semantic["label"] if semantic else None,
                               retrieval=semantic.get("retrieval") if semantic else None,
-                              probe=probe,matched=matched,evidence=evidence,assessment=assessment))
+                              probe=probe,matched=matched,evidence=evidence,assessment=assessment,
+                              disclaimer=denial,confirmed=confirmed))
         return dict(assessment=assessment,follow_up=follow,evidence=evidence,
                     check=semantic["label"] if semantic else status,level=level)
 
     def notes(self):
         return live_notes(self.rows)
 
-    def report(self):
-        def last_change(code):
-            line=code["start_line"]
-            data=git(self.paths[code["repo"]],"blame","--porcelain","-L",f"{line},{line}",
-                     "main","--",code["path"])
-            return data.split()[0].decode("ascii")
+    def last_change(self,code):
+        line=code["start_line"]
+        data=git(self.paths[code["repo"]],"blame","--porcelain","-L",f"{line},{line}",
+                 "main","--",code["path"])
+        return data.split()[0].decode("ascii")
 
+    def report(self):
         active=[r for n,r in enumerate(self.rows) if not r["fact"] or not any(
                 later["fact"]==r["fact"] for later in self.rows[n+1:])]
         projects=[]
@@ -272,10 +309,12 @@ class InterviewCopilot(MinimalCopilot):
         for p in self.order:
             repo=p["repo"]
             rows=[r for r in active if r["repo"]==repo]
-            ev=ownership(rows,self.authors[repo],last_change)
-            projects.append(dict(name=p["name"],repo=repo,verdict="Author" if ev else "Inconclusive",evidence=ev))
-            evidence.extend(ev)
-        supported=bool(projects) and all(p["evidence"] for p in projects)
+            decision,ev,reason=contribution(rows,p,self.authors[repo],self.last_change)
+            projects.append(dict(name=p["name"],repo=repo,verdict=decision,evidence=ev,reason=reason))
+            if decision=="Author":
+                evidence.extend(ev)
+        decisions={p["verdict"] for p in projects}
+        verdict=next(iter(decisions)) if len(decisions)==1 else "Inconclusive"
         fit=[]
         for k,w in self.criteria:
             key=area(k.split(":")[0])
@@ -286,7 +325,7 @@ class InterviewCopilot(MinimalCopilot):
         skills=dict(ownership=dict(level=2 if evidence else None,evidence=evidence),
                     understanding=best(r for r in active if r["topic"] in ("program","testing","storage","http")),
                     design_reasoning=best(r for r in active if r["topic"]=="design"))
-        return dict(verdict="Author" if supported else "Inconclusive",evidence=evidence if supported else [],
+        return dict(verdict=verdict,evidence=[e for p in projects for e in p["evidence"]] if verdict!="Inconclusive" else [],
             summary=f"{len(self.rows)} replies. {len(evidence)//4}/{len(projects)} projects have linked contribution evidence. "
                     "Null levels indicate missing or insufficient evidence. Git identity and model judgments require review. "
                     f"Job requirements without a question: {sum(x['coverage']=='not covered' for x in fit)}. "

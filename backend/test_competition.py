@@ -43,6 +43,26 @@ class CompetitionTests(TestCase):
         self.assertEqual(state, self.client.get(url).json())
         self.assertEqual(len(state["notes"]["unclear"]), 10)
 
+    def test_confirmed_denial_controls(self):
+        for cid in comp.CANDIDATES:
+            with self.subTest(candidate=cid):
+                state = self.post("start", candidate=cid, mode="ai_only")
+                endpoint = "session/" + state["id"]
+                for i in range(2):
+                    first = state["suggestion"]["project"]
+                    state = self.post(endpoint, revision=state["revision"], action="answer",
+                                      answer="I didn't work on this project.")
+                    self.assertEqual(state["suggestion"]["project"], first)
+                    self.assertTrue(state["suggestion"]["confirm_scope"])
+                    state = self.post(endpoint, revision=state["revision"], action="answer",
+                                      answer="I confirm I had no role in this project.")
+                    if i == 0:
+                        self.assertNotEqual(state["suggestion"]["project"], first)
+                self.assertEqual(state["report"]["verdict"], "Not Author")
+                self.assertEqual(len(state["turns"]), 4)
+                for project in state["report"]["projects"]:
+                    self.assertEqual(project["evidence"][-1]["repo"], project["repo"])
+
     def test_resolve(self):
         state = self.post("start", candidate="candidate_04", mode="copilot")
         endpoint = "session/" + state["id"]

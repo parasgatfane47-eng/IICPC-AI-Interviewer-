@@ -80,8 +80,12 @@ def heuristics(projects, rows, criteria):
                      p["relevance"],"Job priority categories. Required skills get twice the planning weight."))
     result.append(entry("Ownership",sum(bool(r["matched"] and r["topic"]=="git") for r in rows),
         "One personal revision linked to resume contact and a separate level 2+ mechanism attributed to that revision, per project.",
-        "Require corroboration for every project, otherwise inconclusive.",
-        "Conservative evidence rule to avoid inferring authorship from a commit message."))
+        "All projects must agree for a decisive overall verdict.",
+        "Require independent corroboration to avoid inferring authorship from a commit message."))
+    result.append(entry("Contribution denial",sum(bool(r.get("confirmed")) for r in rows),
+        "Two explicit whole-project denials including a scope confirmation, with related code and no conflicting claim.",
+        "Apply per project. Mixed verdicts stay inconclusive.",
+        "A second answer distinguishes a denied task from a denial of all work. Code identifies scope only."))
     result.append(entry("Index scope",sum(p["source_files"] for p in projects),
         "First 200 commits and up to 10000 source lines per project. Index files up to 300000 characters. Return checks up to 250000.",
         "Limited sample. Missing markers are not disproof.","Bound preparation time and memory on large projects."))
